@@ -28,6 +28,9 @@ export interface HandResult {
   chipsLost: number;
   accuracy: number;
   avatar: string;
+  AIR: number; // All-in Ratio
+  SR: number; // Show Ratio
+  FR: number; // Fold Ratio
 }
 
 export interface BettingState {

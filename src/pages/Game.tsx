@@ -9,8 +9,9 @@ import { mockQuestions } from '@/data/mockQuestions';
 import { BettingAction, GameState } from '@/types/game';
 import { toast } from 'sonner';
 
-const INITIAL_CHIPS = 1000;
+const INITIAL_CHIPS = 100;
 const QUESTIONS_PER_HAND = 6;
+const NORMAL_TIME_PER_QUESTION = 30; // seconds
 
 export default function Game() {
   const [gameState, setGameState] = useState<GameState>({
@@ -27,28 +28,52 @@ export default function Game() {
   const [revealed, setRevealed] = useState(false);
   const [showReflection, setShowReflection] = useState(false);
   const [lastChipChange, setLastChipChange] = useState(0);
+  const [questionStartTime, setQuestionStartTime] = useState(Date.now());
+  const [handActions, setHandActions] = useState({ allIn: 0, show: 0, fold: 0 });
 
   const currentQuestion = mockQuestions[gameState.currentQuestionIndex];
   const isHandComplete = gameState.currentQuestionIndex >= QUESTIONS_PER_HAND;
 
   const handleBet = (action: BettingAction) => {
-    if (revealed || selectedAnswer === null) return;
+    if (revealed || (selectedAnswer === null && action !== 'fold')) return;
+
+    const timeElapsed = (Date.now() - questionStartTime) / 1000;
+    const isFastAnswer = timeElapsed < NORMAL_TIME_PER_QUESTION * 0.7;
+    const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+    const isCreateQuestion = currentQuestion.bloomLevel === 'create';
 
     let chipChange = 0;
     let shouldReveal = false;
 
+    // Update hand actions tracking
+    setHandActions(prev => ({
+      ...prev,
+      allIn: action === 'all-in' ? prev.allIn + 1 : prev.allIn,
+      show: action === 'show' ? prev.show + 1 : prev.show,
+      fold: action === 'fold' ? prev.fold + 1 : prev.fold,
+    }));
+
     switch (action) {
       case 'all-in':
         shouldReveal = true;
-        chipChange = selectedAnswer === currentQuestion.correctAnswer ? 50 : -50;
+        if (isCorrect) {
+          // Create question bonus: +5 instead of +3
+          chipChange = isCreateQuestion ? 5 : 3;
+        } else {
+          chipChange = -2;
+          // Additional penalty for fast wrong answer
+          if (isFastAnswer) {
+            chipChange -= 0.5;
+          }
+        }
         break;
       case 'show':
         setShowHint(true);
         shouldReveal = true;
-        chipChange = selectedAnswer === currentQuestion.correctAnswer ? 20 : -20;
+        chipChange = isCorrect ? 2 : -1;
         break;
       case 'fold':
-        chipChange = -10;
+        chipChange = 0; // No chip change for fold
         shouldReveal = true;
         break;
     }
@@ -92,9 +117,15 @@ export default function Game() {
     setSelectedAnswer(null);
     setShowHint(false);
     setRevealed(false);
+    setQuestionStartTime(Date.now());
   };
 
   const handleReflectionComplete = (avatar: string) => {
+    // Calculate metrics for this hand
+    const AIR = handActions.allIn / QUESTIONS_PER_HAND;
+    const SR = handActions.show / QUESTIONS_PER_HAND;
+    const FR = handActions.fold / QUESTIONS_PER_HAND;
+
     toast.success('Hand complete! Starting next hand...', {
       description: `You selected: ${avatar}`,
     });
@@ -112,6 +143,9 @@ export default function Game() {
           chipsLost: lastChipChange < 0 ? Math.abs(lastChipChange) : 0,
           accuracy: (prev.score / QUESTIONS_PER_HAND) * 100,
           avatar,
+          AIR,
+          SR,
+          FR,
         },
       ],
     }));
@@ -120,6 +154,8 @@ export default function Game() {
     setSelectedAnswer(null);
     setShowHint(false);
     setRevealed(false);
+    setQuestionStartTime(Date.now());
+    setHandActions({ allIn: 0, show: 0, fold: 0 });
   };
 
   return (

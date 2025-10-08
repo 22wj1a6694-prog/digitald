@@ -1,19 +1,18 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Smile, Meh, Frown, TrendingUp, Target, Brain } from 'lucide-react';
+import { Zap, Sparkles, Shield, Brain, Eye } from 'lucide-react';
 
 interface AvatarReflectionProps {
   onComplete: (avatar: string) => void;
 }
 
 const avatars = [
-  { id: 'confident', icon: Smile, label: 'Confident', color: 'text-chip-green' },
-  { id: 'neutral', icon: Meh, label: 'Neutral', color: 'text-chip-blue' },
-  { id: 'struggling', icon: Frown, label: 'Struggling', color: 'text-chip-red' },
-  { id: 'improving', icon: TrendingUp, label: 'Improving', color: 'text-primary' },
-  { id: 'focused', icon: Target, label: 'Focused', color: 'text-accent' },
-  { id: 'thoughtful', icon: Brain, label: 'Thoughtful', color: 'text-secondary' },
+  { id: 'Lion', icon: Zap, label: '🦁 Lion', description: 'Risk-taker / Aggressive', color: 'text-chip-red' },
+  { id: 'Fox', icon: Sparkles, label: '🦊 Fox', description: 'Strategic / Hint-user', color: 'text-primary' },
+  { id: 'Turtle', icon: Shield, label: '🐢 Turtle', description: 'Cautious / Avoider', color: 'text-chip-green' },
+  { id: 'Owl', icon: Brain, label: '🦉 Owl', description: 'Thoughtful / Balanced', color: 'text-chip-blue' },
+  { id: 'Mirror', icon: Eye, label: '🔮 Mirror', description: 'Self-aware', color: 'text-accent' },
 ];
 
 export const AvatarReflection = ({ onComplete }: AvatarReflectionProps) => {
@@ -38,21 +37,22 @@ export const AvatarReflection = ({ onComplete }: AvatarReflectionProps) => {
         </p>
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {avatars.map((avatar) => {
             const Icon = avatar.icon;
             return (
               <button
                 key={avatar.id}
                 onClick={() => handleSelect(avatar.id)}
-                className={`flex flex-col items-center gap-3 p-6 rounded-lg border-2 transition-all hover:scale-105 ${
+                className={`flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all hover:scale-105 ${
                   selected === avatar.id
                     ? 'border-primary bg-primary/10 shadow-lg'
                     : 'border-border hover:border-primary/50'
                 }`}
               >
-                <Icon className={`w-12 h-12 ${avatar.color}`} />
-                <span className="font-medium">{avatar.label}</span>
+                <Icon className={`w-10 h-10 ${avatar.color}`} />
+                <span className="font-medium text-lg">{avatar.label}</span>
+                <span className="text-xs text-muted-foreground text-center">{avatar.description}</span>
               </button>
             );
           })}

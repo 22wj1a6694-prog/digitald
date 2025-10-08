@@ -25,7 +25,7 @@ export const BettingControls = ({ onBet, disabled, selectedAnswer }: BettingCont
             <Zap className="w-6 h-6 mr-2" />
             <div className="flex flex-col items-start">
               <span>All-In</span>
-              <span className="text-xs font-normal opacity-80">Risk all chips!</span>
+              <span className="text-xs font-normal opacity-80">Max confidence!</span>
             </div>
           </Button>
 
@@ -58,15 +58,15 @@ export const BettingControls = ({ onBet, disabled, selectedAnswer }: BettingCont
         <div className="grid grid-cols-3 gap-4 text-xs text-muted-foreground pt-2">
           <div className="flex items-center gap-2">
             <Coins className="w-4 h-4 text-chip-gold" />
-            <span>±50 chips</span>
+            <span>+3/-2 chips</span>
           </div>
           <div className="flex items-center gap-2">
             <Coins className="w-4 h-4 text-chip-blue" />
-            <span>±20 chips</span>
+            <span>+2/-1 chips</span>
           </div>
           <div className="flex items-center gap-2">
             <Coins className="w-4 h-4 text-chip-red" />
-            <span>-10 chips</span>
+            <span>0 chips</span>
           </div>
         </div>
       </div>

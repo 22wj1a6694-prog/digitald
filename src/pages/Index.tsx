@@ -17,7 +17,7 @@ const Index = () => {
           
           <p className="text-xl text-muted-foreground leading-relaxed">
             An AI-powered poker-style assessment system that transforms learning into an engaging game.
-            Test your knowledge across Bloom's taxonomy levels while betting chips on your confidence.
+            Each hand contains 6 questions spanning Bloom's taxonomy levels. Bet chips based on your confidence!
           </p>
 
           <div className="flex gap-4 justify-center pt-6">
@@ -48,7 +48,7 @@ const Index = () => {
             <Target className="w-10 h-10 text-chip-gold" />
             <h3 className="text-xl font-semibold">Confidence Betting</h3>
             <p className="text-muted-foreground">
-              Bet chips based on your confidence: All-in for maximum reward, Show for hints, or Fold to skip.
+              Bet chips based on your confidence: All-in (+3/-2), Show for hints (+2/-1), or Fold (0 chips).
             </p>
           </div>
 
@@ -85,7 +85,7 @@ const Index = () => {
               <div>
                 <h3 className="font-semibold text-lg">Place Your Bet</h3>
                 <p className="text-muted-foreground">
-                  Choose All-in (±50 chips), Show for a hint (±20 chips), or Fold (-10 chips).
+                  Choose All-in (+3/-2 chips), Show for a hint (+2/-1 chips), or Fold (0 chips).
                 </p>
               </div>
             </div>
@@ -97,7 +97,7 @@ const Index = () => {
               <div>
                 <h3 className="font-semibold text-lg">Reflect & Learn</h3>
                 <p className="text-muted-foreground">
-                  After each hand, select an avatar reflecting your learning state and see detailed feedback.
+                  After each hand, select an avatar (Lion, Fox, Turtle, Owl, or Mirror) reflecting your play-style and see detailed feedback.
                 </p>
               </div>
             </div>

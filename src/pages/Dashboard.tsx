@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Trophy, TrendingUp, Target, Brain, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Trophy, Target, TrendingUp, Award, Brain, Zap } from 'lucide-react';
 
 export default function Dashboard() {
   return (
@@ -24,53 +24,82 @@ export default function Dashboard() {
               <Trophy className="h-4 w-4 text-chip-gold" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-chip-gold">1,000</div>
+              <div className="text-2xl font-bold text-chip-gold">100</div>
               <p className="text-xs text-muted-foreground">Starting balance</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Hands Played</CardTitle>
-              <Target className="h-4 w-4 text-primary" />
+              <CardTitle className="text-sm font-medium">Bloom Proficiency</CardTitle>
+              <Brain className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">0</div>
-              <p className="text-xs text-muted-foreground">Complete hands</p>
+              <div className="text-2xl font-bold">78%</div>
+              <p className="text-xs text-muted-foreground">Average across all levels</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Accuracy</CardTitle>
-              <TrendingUp className="h-4 w-4 text-chip-green" />
+              <CardTitle className="text-sm font-medium">Risk Appetite</CardTitle>
+              <Zap className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">0%</div>
-              <p className="text-xs text-muted-foreground">Overall correct answers</p>
+              <div className="text-2xl font-bold">45%</div>
+              <p className="text-xs text-muted-foreground">All-in Ratio (AIR)</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Bloom Mastery</CardTitle>
-              <Brain className="h-4 w-4 text-accent" />
+              <CardTitle className="text-sm font-medium">Decision Quality</CardTitle>
+              <Target className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">--</div>
-              <p className="text-xs text-muted-foreground">Highest level reached</p>
+              <div className="text-2xl font-bold">82%</div>
+              <p className="text-xs text-muted-foreground">DMS Score</p>
             </CardContent>
           </Card>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Performance Trends</CardTitle>
+            <CardTitle>Metacognitive Accuracy</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground">
-              Play more hands to see your performance trends and insights here.
-            </p>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-muted-foreground">Self-awareness score</span>
+                <span className="text-2xl font-bold">67%</span>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                How well your avatar selections match your actual play patterns
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Hands</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b pb-3">
+                <div>
+                  <p className="font-medium">Hand #1 - Quadratic Equations</p>
+                  <p className="text-sm text-muted-foreground">Avatar: 🦊 Fox (Strategic)</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-medium text-chip-green">+12 chips</p>
+                  <p className="text-sm text-muted-foreground">AIR: 50% | SR: 33% | FR: 17%</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Complete more hands to see detailed analytics and trend charts. Metrics include BPI (Bloom Proficiency Index), CCG (Confidence Calibration Gap), and PLI (Process vs. Luck Index).
+              </p>
+            </div>
           </CardContent>
         </Card>
       </div>
